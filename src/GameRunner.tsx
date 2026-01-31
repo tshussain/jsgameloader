@@ -4,6 +4,7 @@ import type { FC } from "react";
 import { GameIframeScaler } from "./GameIframeScaler"
 import { GameFileLoader } from "./GameFileLoader"
 
+
 /** --------------------------------
  * 3️⃣ Main composable: orchestrates loader + iframe
  * -------------------------------- */
