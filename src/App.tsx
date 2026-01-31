@@ -9,7 +9,7 @@ function App() {
       <h1>My Game Platform</h1>
       
       {/* Call the GameRunner composable */}
-      <GameRunner width={1024} height={768} />
+      <GameRunner/>
     </div>
     </>
   )

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { FC } from "react";
-import { GameIframeScaler } from "./GameIframeScaler"
+import { GameIframeLoader } from "./GameIframeLoader"
+// import { GameIframeScaler } from "./GameIframeScaler"
 import { GameFileLoader } from "./GameFileLoader"
 
 // /** --------------------------------
@@ -87,7 +88,7 @@ interface GameRunnerProps {
   height?: number;
 }
 
-export const GameRunner: FC<GameRunnerProps> = ({ width, height }) => {
+export const GameRunner: FC<GameRunnerProps> = () => {
   const [htmlContent, setHtmlContent] = useState<string | null>(null);
 
   return (
@@ -97,7 +98,7 @@ export const GameRunner: FC<GameRunnerProps> = ({ width, height }) => {
         <GameFileLoader onFileLoaded={setHtmlContent} />
       ) : (
         <div style={{ marginTop: "20px" }}>
-          <GameIframeScaler htmlContent={htmlContent} width={width} height={height} />
+          <GameIframeLoader htmlContent={htmlContent} />
         </div>
       )}
     </div>
