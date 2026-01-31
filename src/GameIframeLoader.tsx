@@ -3,9 +3,10 @@ import type { FC } from "react";
 
 interface GameIframeLoaderProps {
   htmlContent: string | null;
+  onSizeChange?: (w: number, h: number) => void;
 }
 
-export const GameIframeLoader: FC<GameIframeLoaderProps> = ({ htmlContent }) => {
+export const GameIframeLoader: FC<GameIframeLoaderProps> = ({ htmlContent, onSizeChange }) => {
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const [blobUrl, setBlobUrl] = useState<string | null>(null);
 
@@ -60,6 +61,8 @@ const handleIframeLoad = () => {
 
     iframe.style.width = `${maxWidth}px`;
     iframe.style.height = `${maxHeight}px`;
+
+    onSizeChange?.(maxWidth, maxHeight);
   };
 
   const observer = new ResizeObserver(updateSize);
