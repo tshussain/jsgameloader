@@ -1,13 +1,13 @@
 import { useRef, useEffect, useState } from "react";
 import type { FC } from "react";
 
-interface GameIframeProps {
+interface GameIframeLoaderProps {
   htmlContent: string | null;
   width?: number;
   height?: number;
 }
 
-export const GameIframe: FC<GameIframeProps> = ({
+export const GameIframeLoader: FC<GameIframeLoaderProps> = ({
   htmlContent,
   width = 800,
   height = 600,
@@ -31,18 +31,17 @@ export const GameIframe: FC<GameIframeProps> = ({
     };
   }, [htmlContent]);
 
-  if (!htmlContent) return <div>Please upload a game HTML file.</div>;
+  if (!blobUrl) return <div>Loading game...</div>;
 
-  return blobUrl ? (
+  return (
     <iframe
       ref={iframeRef}
       src={blobUrl}
       width={width}
       height={height}
+      style={{ border: "none" }}
       sandbox="allow-scripts"
-      title="Game Runner"
+      title="Game"
     />
-  ) : (
-    <div>Loading game...</div>
   );
 };
