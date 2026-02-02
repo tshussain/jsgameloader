@@ -2,7 +2,11 @@ Instructions to prepare your javascript game for uploading to the Active Portfol
 
 Your game cannot use file I/O since this is not supported in a browser environment.
 Your game probably uses files for assets (sounds, images, etc.).  This needs to be changed slidghtly as per the instructions below since those files cannot be accessed in a browser environment
-Your game probably has multiple js files.  We will bundle all that together
+Your game probably has multiple js files.  We will bundle all that together.
+
+If you only have a few, follow the instructions below to create manually.
+If you have many assets, then try to write a script to perform the conversion specific to your setup (e.g., see convertAssets.js)
+
 Active Portfolio only supports a single html file for your game.
 
 
